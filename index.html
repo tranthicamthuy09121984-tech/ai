@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1, interactive-widget=resizes-content">
+<meta name="theme-color" content="#09090f">
+<meta name="description" content="TechAI - AI for creativity and discovery. NguyezCodex Inc.">
+<title>TechAI | NguyezCodex Inc.</title>
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+:root{--bg:#09090f;--sidebar:rgba(16,16,25,.78);--panel:rgba(21,21,31,.85);--panel2:#1c1c28;--border:rgba(255,255,255,.08);--text:#f1f1f7;--muted:#9292a7;--accent:#8b5cf6;--accent2:#a78bfa;--danger:#ef4444;--orb1:#7c3aed;--orb2:#2563eb;--logo:url("https://cdn.upanhlaylink.com/i/AbKYrvUF.png");--ease:cubic-bezier(.22,1,.36,1)}
+[data-theme=pink]{--bg:#150a12;--accent:#ec4899;--accent2:#f9a8d4;--orb1:#ec4899;--orb2:#f472b6}
+[data-theme=rainbow]{--bg:#0d0a18;--accent:#a78bfa;--accent2:#67e8f9;--orb1:#f43f5e;--orb2:#22d3ee}
+[data-theme=namsan]{--bg:#070b14;--accent:#38bdf8;--accent2:#93c5fd;--orb1:#1d4ed8;--orb2:#0ea5e9}
+[data-theme=fuji]{--bg:#12090f;--accent:#fb7185;--accent2:#fbcfe8;--orb1:#fb7185;--orb2:#fda4af}
+[data-theme=taxua]{--bg:#08121a;--accent:#60a5fa;--accent2:#bae6fd;--orb1:#38bdf8;--orb2:#34d399}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Be Vietnam Pro',sans-serif;background:var(--bg);color:var(--text);height:100vh;overflow:hidden;transition:background .6s}
+button,textarea,input,select{font:inherit}button{cursor:pointer}
+.orb{position:fixed;border-radius:50%;filter:blur(90px);opacity:.35;pointer-events:none;z-index:0;transition:background 1s}
+.o1{width:420px;height:420px;background:var(--orb1);top:-120px;left:-80px;animation:float1 16s ease-in-out infinite}
+.o2{width:380px;height:380px;background:var(--orb2);bottom:-120px;right:-60px;animation:float2 19s ease-in-out infinite}
+@keyframes float1{50%{transform:translate(160px,120px) scale(1.2)}}
+@keyframes float2{50%{transform:translate(-180px,-100px) scale(1.15)}}
+.app{position:relative;z-index:1;display:flex;width:100%;height:100vh}
+.logo{background:var(--logo) center/cover no-repeat,linear-gradient(135deg,var(--accent),#4f46e5)}
+.sidebar{width:270px;flex-shrink:0;background:var(--sidebar);backdrop-filter:blur(18px);border-right:1px solid var(--border);display:flex;flex-direction:column;transition:width .4s var(--ease),transform .4s var(--ease)}
+.sidebar.closed{width:0;overflow:hidden;border:none}
+.sidebar-header{padding:22px 18px 15px}
+.brand{display:flex;align-items:center;gap:11px;font:700 22px 'Space Grotesk',sans-serif}
+.brand-logo{width:40px;height:40px;border-radius:12px;box-shadow:0 0 25px var(--accent);animation:glow 3s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 38px var(--accent2)}}
+.brand small{font-size:10px;color:var(--muted);display:block;font-weight:400;margin-top:2px}
+.new-chat{margin:8px 14px 15px;padding:12px;border:1px solid var(--border);border-radius:12px;background:var(--panel);color:var(--text);display:flex;align-items:center;gap:10px;transition:.3s var(--ease)}
+.new-chat:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:0 6px 20px rgba(0,0,0,.3)}
+.history-title{padding:10px 18px;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+.history-list{flex:1;overflow-y:auto;padding:0 10px}
+.history-item{display:flex;align-items:center;gap:8px;padding:10px;margin-bottom:4px;border-radius:9px;font-size:13px;color:var(--muted);cursor:pointer;transition:.25s var(--ease);animation:slideL .4s var(--ease) both}
+@keyframes slideL{from{opacity:0;transform:translateX(-14px)}}
+.history-item:hover,.history-item.active{background:var(--panel2);color:var(--text);transform:translateX(4px)}
+.history-item.active{box-shadow:inset 3px 0 var(--accent)}
+.history-name{flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.delete-chat{border:none;background:transparent;color:var(--muted);opacity:0;padding:3px;transition:.2s}
+.history-item:hover .delete-chat{opacity:1}.delete-chat:hover{color:var(--danger);transform:scale(1.2)}
+.sidebar-footer{padding:15px;border-top:1px solid var(--border)}
+.sidebar-link{display:flex;align-items:center;gap:9px;text-decoration:none;color:var(--muted);font-size:12px;padding:10px;border-radius:9px;transition:.25s}
+.sidebar-link:hover{background:var(--panel2);color:#fff;transform:translateX(4px)}
+.main{flex:1;min-width:0;display:flex;flex-direction:column}
+.topbar{height:65px;flex-shrink:0;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 22px;backdrop-filter:blur(12px)}
+.top-left{display:flex;align-items:center;gap:12px}
+.icon-btn{background:transparent;border:1px solid var(--border);color:var(--text);width:38px;height:38px;border-radius:10px;display:grid;place-items:center;font-size:18px;transition:.3s var(--ease)}
+.icon-btn:hover{background:var(--panel2);transform:rotate(90deg)}
+.top-title{font:600 16px 'Space Grotesk',sans-serif}
+.status{display:flex;align-items:center;gap:7px;color:#4ade80;font-size:12px}
+.status-dot{width:7px;height:7px;background:#4ade80;border-radius:50%;animation:ping 2s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 #4ade8099}100%{box-shadow:0 0 0 10px #4ade8000}}
+.chat-area{flex:1;overflow-y:auto;scroll-behavior:smooth;padding:25px 20px}
+.chat-container{max-width:850px;width:100%;margin:auto;min-height:100%;display:flex;flex-direction:column}
+.welcome{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:25px 10px;animation:fadeUp .8s var(--ease) both}
+.welcome-logo{width:84px;height:84px;border-radius:26px;margin-bottom:25px;box-shadow:0 0 50px var(--accent);animation:bob 4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-12px) rotate(2deg)}}
+.welcome h1{font:700 clamp(25px,4vw,38px) 'Space Grotesk',sans-serif;margin-bottom:12px;background:linear-gradient(90deg,#fff,var(--accent2),#fff);background-size:200%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite}
+@keyframes shine{to{background-position:200%}}
+.welcome p{color:var(--muted);font-size:14px;line-height:1.8}.welcome .tagline{color:var(--accent2);margin-top:5px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:24px;max-width:560px}
+.chip{border:1px solid var(--border);background:var(--panel);color:var(--text);padding:9px 14px;border-radius:999px;font-size:12.5px;transition:.3s var(--ease);animation:fadeUp .6s var(--ease) both}
+.chip:nth-child(2){animation-delay:.08s}.chip:nth-child(3){animation-delay:.16s}.chip:nth-child(4){animation-delay:.24s}.chip:nth-child(5){animation-delay:.32s}
+.chip:hover{border-color:var(--accent);transform:translateY(-3px);box-shadow:0 8px 22px rgba(0,0,0,.35)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}}
+.messages{display:flex;flex-direction:column;gap:26px;padding:20px 0}
+.message{display:flex;gap:13px;align-items:flex-start;animation:pop .5s var(--ease) both}
+@keyframes pop{from{opacity:0;transform:translateY(16px) scale(.97)}}
+.message.user{flex-direction:row-reverse}
+.avatar{width:36px;height:36px;border-radius:12px;flex-shrink:0;display:grid;place-items:center;font-size:15px;background:var(--panel2)}
+.message.bot .avatar{background:var(--logo) center/cover no-repeat,linear-gradient(135deg,var(--accent),#4f46e5);font-size:0}
+.message-content{max-width:min(78%,720px);line-height:1.8;font-size:14px;overflow-wrap:anywhere}
+.message.user .message-content{background:linear-gradient(135deg,var(--accent),#4f46e5);padding:12px 16px;border-radius:17px 5px 17px 17px;box-shadow:0 6px 22px rgba(0,0,0,.3)}
+.message.bot .message-content{padding:4px 0}
+.message-content p{margin:0 0 12px}.message-content p:last-child{margin:0}
+.message-content h1,.message-content h2,.message-content h3{margin:16px 0 8px}
+.message-content ul{padding-left:24px;margin:8px 0}.message-content li{margin:4px 0}
+.message-content pre{background:#0c0c14;border:1px solid var(--border);border-radius:10px;padding:13px;overflow-x:auto;margin:12px 0}
+.message-content code{background:#232330;border-radius:5px;padding:2px 5px;font-size:.92em}
+.message-content pre code{background:transparent;padding:0}
+.message-content blockquote{border-left:3px solid var(--accent);padding-left:12px;color:var(--muted);margin:10px 0}
+.caret::after{content:"▍";color:var(--accent2);animation:blink .8s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.typing{display:flex;gap:4px;padding:10px 0}
+.typing span{width:8px;height:8px;background:var(--accent2);border-radius:50%;animation:bounce 1.2s infinite}
+.typing span:nth-child(2){animation-delay:.15s}.typing span:nth-child(3){animation-delay:.3s}
+@keyframes bounce{0%,60%,100%{transform:translateY(0);opacity:.4}30%{transform:translateY(-6px);opacity:1}}
+.input-section{padding:10px 20px 14px;flex-shrink:0}.input-container{max-width:850px;margin:auto}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.tool-btn{border:1px solid var(--border);background:var(--panel);color:var(--muted);border-radius:9px;padding:8px 11px;font-size:12px;display:flex;align-items:center;gap:6px;transition:.3s var(--ease)}
+.tool-btn:hover{color:#fff;border-color:var(--accent);transform:translateY(-2px)}
+.input-box{background:var(--panel);backdrop-filter:blur(14px);border:1px solid var(--border);border-radius:17px;padding:12px 13px;display:flex;align-items:flex-end;gap:10px;transition:.3s var(--ease)}
+.input-box:focus-within{border-color:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 18%,transparent),0 10px 40px rgba(0,0,0,.35);transform:translateY(-2px)}
+#promptInput{flex:1;resize:none;max-height:180px;min-height:25px;outline:none;border:none;color:var(--text);background:transparent;font-size:14px;line-height:1.6}
+#promptInput::placeholder{color:#77778c}
+.send-btn{position:relative;overflow:hidden;width:40px;height:40px;border-radius:12px;border:none;background:linear-gradient(135deg,var(--accent),#4f46e5);color:#fff;font-size:18px;flex-shrink:0;transition:.3s var(--ease)}
+.send-btn:hover{transform:translateY(-2px) scale(1.06);box-shadow:0 6px 20px var(--accent)}
+.send-btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,.4);transform:scale(0);animation:rip .6s linear;pointer-events:none}
+@keyframes rip{to{transform:scale(4);opacity:0}}
+.footer-note{text-align:center;color:#656579;font-size:10px;padding-top:10px}
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.65);backdrop-filter:blur(5px);display:flex;align-items:center;justify-content:center;padding:20px;z-index:100;opacity:0;pointer-events:none;transition:.3s}
+.modal-overlay.show{opacity:1;pointer-events:auto}
+.modal{width:100%;max-width:450px;background:#171722;border:1px solid var(--border);border-radius:18px;padding:22px;box-shadow:0 25px 80px #0008;transform:translateY(24px) scale(.95);transition:.4s var(--ease)}
+.show .modal{transform:none}
+.modal-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}.modal-header h2{font-size:18px}
+.close-modal{border:none;background:transparent;color:var(--muted);font-size:22px;transition:.3s}.close-modal:hover{transform:rotate(90deg);color:#fff}
+.form-group{margin-bottom:15px}.form-group label{display:block;font-size:12px;color:var(--muted);margin-bottom:8px}
+.form-group input{width:100%;background:#0d0d15;border:1px solid var(--border);border-radius:10px;padding:11px;color:#fff;outline:none;transition:.3s}
+.form-group input:focus{border-color:var(--accent)}
+.modal-help{font-size:11.5px;line-height:1.7;color:var(--muted);margin:12px 0}
+.save-settings{width:100%;padding:12px;background:var(--accent);border:none;color:#fff;border-radius:10px;transition:.3s}.save-settings:hover{filter:brightness(1.15)}
+.settings-status{font-size:12px;margin-top:10px;color:#4ade80}
+#themeBtn{position:fixed;right:20px;bottom:20px;width:55px;height:55px;border:none;border-radius:50%;background:linear-gradient(135deg,#a855f7,#ec4899);color:#fff;font-size:25px;z-index:9999;box-shadow:0 4px 20px #a855f766;transition:transform .3s var(--ease);animation:bob 5s ease-in-out infinite}
+#themeBtn:hover{transform:scale(1.15) rotate(15deg)}
+#themeMenu{position:fixed;right:20px;bottom:90px;width:220px;padding:15px;border-radius:16px;background:#1e1b2e;color:#fff;z-index:9999;box-shadow:0 8px 30px #0005;display:flex;flex-direction:column;gap:8px;opacity:0;transform:translateY(16px) scale(.95);pointer-events:none;transition:.35s var(--ease)}
+#themeMenu.show{opacity:1;transform:none;pointer-events:auto}
+#themeMenu h3{font-size:14px}
+#themeMenu button{border:none;padding:10px;border-radius:10px;background:#302a45;color:#fff;transition:.25s}#themeMenu button:hover{background:var(--accent);transform:translateX(4px)}
+.form-group select{width:100%;background:#0d0d15;border:1px solid var(--border);border-radius:10px;padding:11px;color:#fff;outline:none}
+.progress{height:8px;background:#0d0d15;border-radius:9px;overflow:hidden;margin:8px 0}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .3s}
+.levels{display:flex;gap:6px;flex-wrap:wrap;align-items:stretch;margin-bottom:6px}
+.lvl-title{font-size:11px;color:var(--muted);align-self:center;margin-right:2px}
+.lvl{border:1px solid var(--border);background:var(--panel);color:var(--muted);border-radius:11px;padding:6px 10px;font-size:12px;display:flex;flex-direction:column;align-items:center;line-height:1.25;transition:.3s var(--ease)}
+.lvl b{font-weight:600;color:var(--text)}.lvl small{font-size:9.5px;opacity:.75}
+.lvl:hover{transform:translateY(-2px);border-color:var(--accent)}
+.lvl.on{background:linear-gradient(135deg,var(--accent),#4f46e5);border-color:transparent;box-shadow:0 6px 20px color-mix(in srgb,var(--accent) 45%,transparent);transform:translateY(-2px)}
+.lvl.on b,.lvl.on small{color:#fff;opacity:1}
+.lvl-note{font-size:11px;color:var(--muted);min-height:15px;margin:0 0 8px}
+::-webkit-scrollbar{width:7px}::-webkit-scrollbar-thumb{background:rgba(255,255,255,.12);border-radius:9px}
+@media(max-width:760px){.sidebar{position:fixed;z-index:20;height:100%;left:0;top:0}.sidebar.closed{width:270px;transform:translateX(-100%)}.chat-area{padding:12px}.message-content{max-width:85%;font-size:13px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ===== Bổ sung: giọng nói, xóa trò chuyện, cảm ứng ===== */
+body,.app{height:100vh;height:100dvh}
+.msg-wrap{max-width:min(78%,720px);min-width:0}
+.msg-wrap .message-content{max-width:100%}
+.msg-tools{display:flex;gap:4px;margin-top:4px;opacity:.55;transition:.2s}
+.message:hover .msg-tools,.msg-tools:focus-within{opacity:1}
+.tool-mini{border:1px solid var(--border);background:transparent;color:var(--text);border-radius:8px;padding:3px 8px;font-size:12px;transition:.2s}
+.tool-mini:hover{background:var(--panel2);transform:translateY(-1px)}
+.delete-chat{font-size:14px;padding:5px 7px;border-radius:8px;opacity:.55}
+.history-item:hover .delete-chat{opacity:1}
+.delete-chat:hover{background:rgba(239,68,68,.15)}
+@media(hover:none){.delete-chat,.msg-tools{opacity:.95}}
+.top-actions{display:flex;align-items:center;gap:8px}
+.top-actions .icon-btn:hover{transform:scale(1.08)}
+.icon-btn.on{background:var(--accent);border-color:transparent}
+.icon-btn.speaking{animation:rec 1.2s infinite}
+.mic-btn{width:40px;height:40px;border-radius:12px;border:1px solid var(--border);background:transparent;color:var(--text);font-size:18px;flex-shrink:0;transition:.3s var(--ease)}
+.mic-btn:hover{border-color:var(--accent);transform:translateY(-2px)}
+.mic-btn.rec{background:#ef4444;border-color:transparent;animation:rec 1.2s infinite}
+@keyframes rec{0%{box-shadow:0 0 0 0 #ef444499}100%{box-shadow:0 0 0 14px #ef444400}}
+.confirm .modal{max-width:360px}
+.confirm-actions{display:flex;gap:10px;margin-top:16px}
+.btn{flex:1;padding:11px;border-radius:10px;border:1px solid var(--border);background:var(--panel2);color:var(--text);transition:.25s}
+.btn:hover{filter:brightness(1.2)}
+.btn.danger{background:var(--danger);border-color:transparent;color:#fff}
+.toast{position:fixed;left:50%;bottom:110px;transform:translate(-50%,20px);background:#1e1b2e;color:#fff;padding:10px 16px;border-radius:12px;font-size:13px;max-width:90vw;text-align:center;opacity:0;pointer-events:none;transition:.35s var(--ease);z-index:10000;box-shadow:0 8px 30px #0006}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:520px){#statusText{display:none}.top-actions{gap:6px}}
+
+/* ===== Mở micro + thanh đang nghe ===== */
+.mic-hero{display:grid;place-items:center;margin:6px 0 10px}
+.mic-orb{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;font-size:30px;background:linear-gradient(135deg,var(--accent),#4f46e5);animation:orb 2s infinite}
+.mic-orb.denied{background:#7f1d1d;animation:none}
+@keyframes orb{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 60%,transparent)}100%{box-shadow:0 0 0 22px transparent}}
+.mic-state{text-align:center;font-size:12px;color:var(--muted);margin-bottom:6px}
+.btn.primary{background:var(--accent);border-color:transparent;color:#fff}
+.listen-bar{display:none;align-items:center;gap:10px;padding:10px 12px;margin-bottom:8px;border-radius:14px;border:1px solid color-mix(in srgb,#ef4444 55%,transparent);background:rgba(239,68,68,.1)}
+.listen-bar.show{display:flex;animation:fadeUp .35s var(--ease) both}
+.listen-text{flex:1;min-width:0;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.listen-bar .btn{flex:none;padding:7px 12px;font-size:12px}
+.wave{display:flex;align-items:center;gap:3px;height:22px}
+.wave i{width:3px;height:6px;border-radius:2px;background:#ef4444;animation:wave 1s ease-in-out infinite}
+.wave i:nth-child(2){animation-delay:.15s}.wave i:nth-child(3){animation-delay:.3s}.wave i:nth-child(4){animation-delay:.45s}.wave i:nth-child(5){animation-delay:.6s}
+@keyframes wave{50%{height:20px}}
+
+/* ===== AI tự bật ở nền ===== */
+.ai-bar{height:6px;border-radius:6px;background:rgba(255,255,255,.1);overflow:hidden;display:none}
+.ai-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .3s}
+.chk{display:flex;gap:8px;align-items:flex-start;font-size:12.5px;line-height:1.5;color:var(--text);margin:0 0 10px}
+.chk input{margin-top:3px;accent-color:var(--accent)}
+.ai-silent{font-size:11px;color:var(--muted);text-align:center;padding:4px 0}
+
+</style>
+</head>
+<body>
+<div class="orb o1"></div><div class="orb o2"></div>
+<div class="app">
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header"><div class="brand"><div class="brand-logo logo"></div><div>TechAI<small>NguyezCodex Inc.</small></div></div></div>
+  <button class="new-chat" id="newChatBtn" type="button"><span>＋</span> Cuộc trò chuyện mới</button>
+  <div class="history-title">Lịch sử</div>
+  <div class="history-list" id="historyList"></div>
+  <div class="sidebar-footer">
+    <a class="sidebar-link" href="https://sites.google.com/view/nguyezcodex-inc/inc" target="_blank" rel="noopener noreferrer">🌐 NguyezCodex Inc.</a>
+    <button class="sidebar-link" id="clearAllBtn" type="button" style="width:100%;border:none;background:transparent">🧹 Xóa toàn bộ lịch sử</button>
+    <button class="sidebar-link" id="settingsBtn" type="button" style="width:100%;border:none;background:transparent">⚙️ Cài đặt AI</button>
+  </div>
+</aside>
+<main class="main">
+  <header class="topbar">
+    <div class="top-left"><button class="icon-btn" id="toggleSidebar" type="button" title="Menu">☰</button><div class="top-title">TechAI</div></div>
+    <div class="top-actions">
+      <button class="icon-btn" id="voiceBtn" type="button" title="Bật/tắt đọc to câu trả lời">🔇</button>
+      <button class="icon-btn" id="convoBtn" type="button" title="Nói chuyện liên tục (bật cả micro và loa)">🎙️</button>
+      <button class="icon-btn" id="delCurBtn" type="button" title="Xóa cuộc trò chuyện này">🗑️</button>
+      <div class="status"><span class="status-dot"></span><span id="statusText">TechAI · đang khởi động</span></div>
+    </div>
+  </header>
+  <section class="chat-area" id="chatArea">
+    <div class="chat-container">
+      <div class="welcome" id="welcome">
+        <div class="welcome-logo logo"></div>
+        <h1>Xin chào, tôi là TechAI</h1>
+        <p>Xin chào, tôi là <b>TechAI</b> — AI thật (LLM). Không dùng tin nhắn mẫu. Câu trả lời do mô hình sinh ra qua Ollama / trình duyệt / API.</p>
+        <p class="tagline">AI for creativity and discovery.</p>
+<div class="chips">
+          <button class="chip" type="button" data-q="Xin chào">👋 Xin chào</button>
+          <button class="chip" type="button" data-act="voice">🎙️ Nói chuyện bằng giọng nói</button>
+          <button class="chip" type="button" data-q="Bây giờ là mấy giờ?">🕒 Mấy giờ rồi?</button>
+          <button class="chip" type="button" data-q="Tính 25*4+10">🧮 Tính 25*4+10</button>
+          <button class="chip" type="button" data-q="Kể chuyện cười">😄 Kể chuyện cười</button>
+        </div>
+      </div>
+      <div class="messages" id="messages"></div>
+    </div>
+  </section>
+  <section class="input-section"><div class="input-container">
+    <div class="levels" id="levels"></div>
+    <div class="lvl-note" id="lvlNote"></div>
+    <div class="toolbar">
+      <button class="tool-btn" type="button" data-prompt="image">🖼️ Hình ảnh</button>
+      <button class="tool-btn" type="button" data-prompt="video">🎬 Video</button>
+      <button class="tool-btn" type="button" data-prompt="connect">🔗 Kết nối</button>
+      <button class="tool-btn" type="button" id="companyBtn">🌐 NguyezCodex Inc.</button>
+      
+      <button class="tool-btn" type="button" id="installBtn" style="display:none">📲 Cài app</button>
+    </div>
+    <div class="listen-bar" id="listenBar" role="status"><span class="wave"><i></i><i></i><i></i><i></i><i></i></span><span class="listen-text" id="listenText">Đang nghe… hãy nói</span><button class="btn" id="listenCancel" type="button">Hủy</button><button class="btn primary" id="listenStop" type="button">Xong</button></div>
+    <div class="input-box">
+      <textarea id="promptInput" rows="1" placeholder="Nhắn tin cho TechAI"></textarea>
+      <button class="mic-btn" id="micBtn" type="button" title="Chỉ bật micro để nói (không bật loa)">🎤</button>
+      <button class="send-btn" id="sendBtn" type="button" title="Gửi">➤</button>
+    </div>
+    <div class="footer-note">© 2026 NguyezCodex Inc. · AI for creativity and discovery</div>
+  </div></section>
+</main>
+</div>
+
+<div class="modal-overlay" id="settingsModal"><div class="modal">
+  <div class="modal-header"><h2>⚙️ Cài đặt AI</h2><button class="close-modal" id="closeSettings" type="button">×</button></div>
+  <div class="form-group"><label for="ollUrl">🖥️ Ollama (AI trên máy tính của bạn – tự dò)</label>
+    <input id="ollUrl" placeholder="Tự dò http://localhost:11434 · iPad: nhập http://IP-máy-tính:11434"></div>
+  <div class="form-group"><label for="ollModel">Mô hình Ollama</label>
+    <input id="ollModel" list="ollModels" placeholder="auto (theo mức sức mạnh)"><datalist id="ollModels"></datalist></div>
+  <button class="save-settings" id="ollTest" type="button" style="margin:0 0 4px">🔌 Kết nối &amp; kiểm tra Ollama</button>
+  <div class="settings-status" id="ollStatus" style="margin:0 0 14px;line-height:1.6"></div>
+  <div class="form-group"><label for="wlModel">🧠 Mô hình LLM (chạy local trên trình duyệt – WebGPU/CPU)</label>
+    <select id="wlModel">
+      <option value="Qwen2.5-0.5B-Instruct-q4f16_1-MLC">🌱 Yếu / Low (~0.4GB)</option>
+      <option value="Qwen2.5-1.5B-Instruct-q4f16_1-MLC">⚡ Trung bình / Normal (~1GB)</option>
+      <option value="Qwen2.5-3B-Instruct-q4f16_1-MLC">🔥 Mạnh / Strong (~2GB)</option>
+      <option value="Qwen2.5-7B-Instruct-q4f16_1-MLC">🚀 Siêu mạnh / Super powerful (~4.5GB)</option>
+      <option value="Llama-3.1-8B-Instruct-q4f16_1-MLC">👑 Tối đa / Max (~5GB, GPU từ 6GB VRAM)</option>
+    </select></div>
+  <label class="chk"><input type="checkbox" id="autoAI" checked> Tự động nạp mô hình LLM khi mở trang (một lần, lưu cache)</label>
+  <button class="save-settings" id="loadBig" type="button" style="margin:0 0 4px">⬇️ Nạp lại mô hình LLM</button>
+  <button class="save-settings" id="diagBtn" type="button" style="margin:0 0 8px;background:#302a45">🔍 Kiểm tra kết nối</button>
+  <div class="progress"><i id="wlBar"></i></div><div class="settings-status" id="wlText" style="margin:0 0 10px"></div>
+  <div class="form-group"><label for="techaiKeyInput">🔑 TechAI API Key (ta-techai-...)</label>
+    <input id="techaiKeyInput" type="password" placeholder="ta-techai-xxxxxxxx (tuỳ chọn)"></div>
+  <div class="form-group"><label for="apiKeyInput">Gemini API Key (tuỳ chọn, dự phòng)</label><input id="apiKeyInput" type="password" placeholder="Để trống nếu dùng AI nội bộ / Ollama / TechAI key"></div>
+  <div class="form-group"><label for="voiceSelect">🎙️ Giọng đọc</label>
+    <select id="voiceSelect">
+      <option value="auto">Tự động (tiếng Việt nếu có)</option>
+      <option value="vi">Tiếng Việt ưu tiên</option>
+      <option value="en">English</option>
+      <option value="slow">Chậm & rõ</option>
+      <option value="fast">Nhanh</option>
+    </select></div>
+  <div class="form-group"><label>🔌 Plugin (bật/tắt)</label>
+    <label class="chk"><input type="checkbox" id="plCalc" checked> Máy tính &amp; công thức</label>
+    <label class="chk"><input type="checkbox" id="plCode" checked> Code mẫu (Python/JS/HTML…)</label>
+    <label class="chk"><input type="checkbox" id="plJoke" checked> Truyện cười &amp; động viên</label>
+    <label class="chk"><input type="checkbox" id="plMem" checked> Ghi nhớ tên &amp; sự kiện</label>
+    <label class="chk"><input type="checkbox" id="plTime" checked> Giờ / ngày</label>
+  </div>
+  <p class="modal-help">TechAI dùng mô hình LLM thật (Qwen / Llama) chạy trực tiếp trên máy bạn qua WebGPU hoặc Ollama — không phải bot mẫu. Lần đầu nạp một lần rồi lưu cache. Key <b>ta-techai-...</b> chỉ cần nếu bạn tự host backend. Mọi key chỉ lưu trên trình duyệt này.</p>
+  <button class="save-settings" id="saveSettings" type="button">Lưu cài đặt</button>
+  <div class="settings-status" id="settingsStatus"></div>
+</div></div>
+
+<div class="modal-overlay confirm" id="micModal"><div class="modal">
+  <div class="modal-header"><h2>🎤 Mở micro</h2><button class="close-modal" id="micClose" type="button">×</button></div>
+  <div class="mic-hero"><div class="mic-orb" id="micOrb">🎤</div></div>
+  <div class="mic-state" id="micState"></div>
+  <p class="modal-help" id="micHelp" style="font-size:13px;color:var(--text)"></p>
+  <div class="confirm-actions"><button class="btn" id="micLater" type="button">Để sau</button><button class="btn primary" id="micOpen" type="button">🎤 Mở micro</button></div>
+</div></div>
+
+<div class="modal-overlay confirm" id="confirmModal"><div class="modal">
+  <div class="modal-header"><h2>🗑️ Xác nhận</h2></div>
+  <p class="modal-help" id="cfMsg" style="font-size:13.5px;color:var(--text)"></p>
+  <div class="confirm-actions"><button class="btn" id="cfNo" type="button">Hủy</button><button class="btn danger" id="cfOk" type="button">Xóa</button></div>
+</div></div>
+
+<button id="themeBtn" type="button" title="Chọn giao diện">🎨</button>
+<div id="themeMenu">
+  <h3>🎨 Chọn giao diện</h3>
+  <button type="button" onclick="setTheme('default')">✦ Mặc định</button>
+  <button type="button" onclick="setTheme('pink')">🌸 Pink Beaver</button>
+  <button type="button" onclick="setTheme('rainbow')">🌈 Rainbow Bunny</button>
+  <button type="button" onclick="setTheme('namsan')">🌃 Namsan Tower</button>
+  <button type="button" onclick="setTheme('fuji')">🗻 Mount Fuji</button>
+  <button type="button" onclick="setTheme('taxua')">☁️ Ta Xua</button>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+/* ================= TechAI | NguyezCodex Inc. =================
+   Chỉ dùng HTML + CSS + JS. Không cần server, không cần API key. */
+const $=id=>document.getElementById(id);
+/* Lưu trữ an toàn (nếu localStorage bị chặn trong iframe thì dùng bộ nhớ tạm) */
+const mem0={};
+const store={
+  get(k){try{const v=localStorage.getItem(k);if(v!==null)return v}catch(e){}return k in mem0?mem0[k]:null},
+  set(k,v){mem0[k]=String(v);try{localStorage.setItem(k,v)}catch(e){}},
+  del(k){delete mem0[k];try{localStorage.removeItem(k)}catch(e){}}
+};
+const jget=(k,d)=>{try{const v=JSON.parse(store.get(k));return v??d}catch(e){return d}};
+const STORAGE_KEY="techai_chats",KEY_S="techai_gemini_key",TECHAI_KEY_S="techai_api_key",MEM_S="techai_memory",THEME_S="techai_theme",VOICE_S="techai_voice_v2",VOICE_PREF_S="techai_voice_pref",LV_KEY="techai_level",WL_MODEL="techai_wl_model",WL_ON="techai_wl_on",PL_S="techai_plugins";
+const SYSTEM="Bạn là TechAI, trợ lý AI thật của NguyezCodex Inc. Trả lời bằng ngôn ngữ người dùng đang dùng, thân thiện, rõ ràng, chính xác. Với câu hỏi kỹ thuật hãy suy nghĩ từng bước. Code đặt trong code block markdown.";
+
+/* ---------- Plugins ---------- */
+const defaultPlugins={calc:true,code:true,joke:true,mem:true,time:true};
+function getPlugins(){return {...defaultPlugins,...jget(PL_S,{})}}
+function setPlugin(k,v){const p=getPlugins();p[k]=!!v;store.set(PL_S,JSON.stringify(p))}
+function pluginOn(k){return !!getPlugins()[k]}
+
+const sidebar=$("sidebar"),chatArea=$("chatArea"),messagesEl=$("messages"),welcome=$("welcome"),promptInput=$("promptInput"),sendBtn=$("sendBtn"),micBtn=$("micBtn");
+let chats=[],currentChatId=null,isSending=false;
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const scrollBottom=()=>{chatArea.scrollTop=chatArea.scrollHeight};
+let toastT;
+function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("show"),2800)}
+
+/* ---------- markdown ---------- */
+const esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function formatBot(text){
+  if(!text)return"";
+  const blocks=[];
+  text=text.replace(/```([\w+-]*)\n?([\s\S]*?)(```|$)/g,(m,l,code)=>{blocks.push(`<pre><code>${esc(code)}</code></pre>`);return`@@CB${blocks.length-1}@@`});
+  text=esc(text)
+    .replace(/`([^`]+)`/g,"<code>$1</code>")
+    .replace(/\*\*(.*?)\*\*/g,"<strong>$1</strong>")
+    .replace(/^### (.+)$/gm,"<h3>$1</h3>").replace(/^## (.+)$/gm,"<h2>$1</h2>").replace(/^# (.+)$/gm,"<h1>$1</h1>")
+    .replace(/^&gt; (.+)$/gm,"<blockquote>$1</blockquote>")
+    .replace(/^\s*(?:[-•]|\d+\.) (.+)$/gm,"<li>$1</li>")
+    .replace(/(<li>.*<\/li>\n?)+/g,m=>"<ul>"+m+"</ul>");
+  text=text.split(/\n{2,}/).map(p=>/^<(h[1-3]|ul|blockquote)/.test(p)||/^@@CB\d+@@$/.test(p.trim())?p:"<p>"+p.replace(/\n/g,"<br>")+"</p>").join("");
+  blocks.forEach((b,i)=>text=text.replace(`@@CB${i}@@`,b));
+  return text;
+}
+
+
+
+
+
+
+
+
+
+
+
+/* ---------- offline bot (không cần API key) ---------- */
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const norm=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d");
+const has=(t,...w)=>w.some(x=>t.includes(x));
+const mem=()=>jget(MEM_S,{name:"",facts:{}});
+function calc(text){
+  let e=text.toLowerCase().replace(/[x×]/g,"*").replace(/÷/g,"/").replace(/(\d),(\d)/g,"$1.$2").replace(/\^/g,"**");
+  const m=e.match(/[\d(][\d\s+\-*/().%]*[\d)]/);
+  if(!m||!/[+\-*/%]/.test(m[0]))return null;
+  try{const v=Function('"use strict";return('+m[0]+')')();if(typeof v==="number"&&isFinite(v))return{exp:m[0].trim(),v:+v.toFixed(8)}}catch{}
+  return null;
+}
+
+/* ---------- Công cụ nhanh (không phải AI) — chỉ dùng khi chưa có LLM ---------- */
+const CONNECT={claude:"ANTHROPIC_API_KEY (Anthropic)",openai:"OPENAI_API_KEY (OpenAI)",chatgpt:"OPENAI_API_KEY (OpenAI)",gemini:"Gemini API key (Google AI Studio) – nhập ở ⚙️ Cài đặt",deepseek:"DEEPSEEK_API_KEY",canva:"Canva Connect API + OAuth (Client ID, Secret, Redirect URI)"};
+
+function localBot(raw){
+  const text=raw.trim(),t=norm(text),m=mem();
+  let r;
+  // Chỉ giữ các công cụ thực sự hữu ích, không giả làm AI
+  if(pluginOn("mem")){
+    if(r=text.match(/^(?:tên (?:tôi|mình) là|tôi tên là|mình tên là)\s+(.{1,30})$/i)){m.name=r[1].trim();store.set(MEM_S,JSON.stringify(m));return`Đã ghi nhớ tên: **${m.name}**.`;}
+    if(r=text.match(/^(?:nhớ|học)\s*(?:rằng|:)?\s*(.+?)\s*(?:=|là)\s*(.+)$/i)){m.facts[norm(r[1].trim())]=r[2].trim();store.set(MEM_S,JSON.stringify(m));return`Đã ghi nhớ: **${r[1].trim()}** → ${r[2].trim()}.`;}
+    if(r=t.match(/^(.+?)\s*(?:la gi|la ai)\??$/)){const f=m.facts[r[1].trim()];if(f)return`**${r[1]}** là ${f}.`;}
+    if(has(t,"toi ten gi","ten toi la gi","ban biet ten toi"))return m.name?`Bạn tên là **${m.name}**.`:"Chưa có tên. Hãy nói: tên tôi là ...";
+  }
+  const c=pluginOn("calc")?calc(text):null;
+  if(c)return`**${c.exp} = ${c.v}**`;
+  if(pluginOn("time")&&/\b(gio|bay gio|hom nay|ngay may|thu may)\b/.test(t)){
+    const d=new Date();return`Bây giờ là **${d.toLocaleTimeString("vi-VN")}**, ${d.toLocaleDateString("vi-VN",{weekday:"long",day:"numeric",month:"long",year:"numeric"})}.`;
+  }
+  if(has(t,"ban la ai","ten ban","gioi thieu"))return"Mình là **TechAI** — dùng mô hình LLM thật (Ollama / WebLLM / API). Không dùng tin nhắn mẫu.";
+  if(t.startsWith("ket noi")){const k=Object.keys(CONNECT).find(x=>t.includes(x));
+    return k?`Để kết nối **${k}**, bạn cần: ${CONNECT[k]}.`:"Bạn muốn kết nối dịch vụ nào?";}
+
+  // Mặc định: không giả AI
+  if(loadingBig||store.get(WL_ON)==="1"){
+    return "Mô hình LLM đang khởi động. Hãy đợi vài giây rồi hỏi lại — câu trả lời sẽ do AI thật sinh ra, không phải tin nhắn sẵn.";
+  }
+  return "Chưa có mô hình LLM sẵn sàng.\n\n**Cách dùng AI thật:**\n1. Cài [Ollama](https://ollama.com) rồi chạy `ollama pull qwen2.5:3b`\n2. Hoặc đợi TechAI tự nạp mô hình trong trình duyệt\n3. Hoặc nhập key `ta-techai-...` / Gemini / Grok ở ⚙️ Cài đặt\n\nMình không dùng tin nhắn mẫu.";
+}
+
+/* ---------- Xác nhận (thay cho confirm() vì nhiều trang web/iframe chặn confirm) ---------- */
+let confirmDone=null;
+function askConfirm(msg,okText){
+  return new Promise(res=>{
+    const m=$("confirmModal");$("cfMsg").textContent=msg;$("cfOk").textContent=okText||"Xóa";m.classList.add("show");
+    const done=v=>{m.classList.remove("show");confirmDone=null;res(v)};
+    confirmDone=done;$("cfOk").onclick=()=>done(true);$("cfNo").onclick=()=>done(false);m.onclick=e=>{if(e.target===m)done(false)};
+  });
+}
+
+/* ---------- Lịch sử chat ---------- */
+const saveChats=()=>store.set(STORAGE_KEY,JSON.stringify(chats));
+const getCurrentChat=()=>chats.find(c=>c.id===currentChatId);
+function createChat(){
+  const c={id:Date.now().toString()+Math.floor(Math.random()*1000),title:"Cuộc trò chuyện mới",messages:[],createdAt:Date.now()};
+  chats.unshift(c);currentChatId=c.id;saveChats();renderHistory();renderChat();
+}
+function updateTitle(c){
+  const m=c.messages.find(x=>x.role==="user");if(!m)return;
+  const t=m.content.replace(/\s+/g," ").trim();c.title=t.slice(0,38)+(t.length>38?"...":"");
+}
+async function removeChat(id){
+  const c=chats.find(x=>x.id===id);if(!c)return;
+  if(!await askConfirm('Xóa cuộc trò chuyện "'+c.title+'"? Không thể hoàn tác.'))return;
+  stopSpeak();
+  chats=chats.filter(x=>x.id!==id);
+  if(currentChatId===id)currentChatId=chats[0]?chats[0].id:null;
+  if(!chats.length)createChat();else{saveChats();renderHistory();renderChat()}
+  toast("🗑️ Đã xóa cuộc trò chuyện");
+}
+async function clearAll(){
+  if(!await askConfirm("Xóa TOÀN BỘ lịch sử trò chuyện?","Xóa tất cả"))return;
+  stopSpeak();chats=[];currentChatId=null;createChat();toast("🧹 Đã xóa toàn bộ lịch sử");
+}
+function renderHistory(){
+  const list=$("historyList");list.innerHTML="";
+  chats.forEach(c=>{
+    const item=document.createElement("div");item.className="history-item"+(c.id===currentChatId?" active":"");
+    const n=document.createElement("div");n.className="history-name";n.textContent=c.title;
+    item.onclick=()=>{currentChatId=c.id;renderHistory();renderChat();if(innerWidth<=760)sidebar.classList.add("closed")};
+    const d=document.createElement("button");d.className="delete-chat";d.type="button";d.textContent="🗑️";d.title="Xóa cuộc trò chuyện";d.setAttribute("aria-label","Xóa cuộc trò chuyện");
+    d.onclick=e=>{e.stopPropagation();removeChat(c.id)};
+    item.append(n,d);list.appendChild(item);
+  });
+}
+function renderChat(){
+  const c=getCurrentChat();messagesEl.innerHTML="";
+  if(!c||!c.messages.length){welcome.style.display="flex";return}
+  welcome.style.display="none";
+  c.messages.forEach(m=>addMessage(m.role,m.content));scrollBottom();syncPlaceholder();
+}
+function bubbleText(b,keepCode){
+  const c=b.cloneNode(true);
+  if(!keepCode)c.querySelectorAll("pre").forEach(p=>p.replaceWith(" đoạn code, xem trên màn hình. "));
+  return c.textContent.trim();
+}
+function copyText(t){
+  (navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast("📋 Đã sao chép"),()=>{
+    const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");toast("📋 Đã sao chép")}catch(e){}a.remove()});
+}
+function addMessage(role,content){
+  const row=document.createElement("div");row.className="message "+(role==="user"?"user":"bot");
+  const av=document.createElement("div");av.className="avatar";av.textContent=role==="user"?"👤":"";
+  const wrap=document.createElement("div");wrap.className="msg-wrap";
+  const b=document.createElement("div");b.className="message-content";
+  if(role==="user")b.textContent=content;else b.innerHTML=formatBot(content);
+  wrap.appendChild(b);
+  if(role!=="user"){
+    const t=document.createElement("div");t.className="msg-tools";
+    const say=document.createElement("button");say.className="tool-mini";say.type="button";say.title="Đọc to";say.textContent="🔊";
+    say.onclick=()=>{if(speaking)stopSpeak();else speak(bubbleText(b))};
+    const cp=document.createElement("button");cp.className="tool-mini";cp.type="button";cp.title="Sao chép";cp.textContent="📋";
+    cp.onclick=()=>copyText(bubbleText(b,true));
+    t.append(say,cp);wrap.appendChild(t);
+  }
+  row.append(av,wrap);messagesEl.appendChild(row);return b;
+}
+
+/* ---------- 5 mức sức mạnh AI ---------- */
+const LEVELS={
+  low:{name:"Yếu",en:"Low",icon:"🌱",wl:"Qwen2.5-0.5B-Instruct-q4f16_1-MLC",tj:"onnx-community/Qwen2.5-0.5B-Instruct",size:"~0.4GB",temp:.6,tok:512,hist:6,style:"Trả lời thật ngắn gọn (1-3 câu)."},
+  normal:{name:"Trung bình",en:"Normal",icon:"⚡",wl:"Qwen2.5-1.5B-Instruct-q4f16_1-MLC",tj:"onnx-community/Qwen2.5-0.5B-Instruct",size:"~1GB",temp:.7,tok:1024,hist:10,style:"Trả lời cân bằng, rõ ràng, đủ ý."},
+  strong:{name:"Mạnh",en:"Strong",icon:"🔥",wl:"Qwen2.5-3B-Instruct-q4f16_1-MLC",tj:"onnx-community/Qwen2.5-1.5B-Instruct",size:"~2GB",temp:.7,tok:2048,hist:14,style:"Trả lời chi tiết, có ví dụ và giải thích."},
+  super:{name:"Siêu mạnh",en:"Super powerful",icon:"🚀",wl:"Qwen2.5-7B-Instruct-q4f16_1-MLC",tj:"onnx-community/Qwen2.5-1.5B-Instruct",size:"~4.5GB",temp:.6,tok:3072,hist:20,style:"Suy luận từng bước, trả lời sâu và chính xác, tự kiểm tra lại trước khi kết luận."},
+  max:{name:"Tối đa",en:"Max",icon:"👑",wl:"Llama-3.1-8B-Instruct-q4f16_1-MLC",tj:"onnx-community/Qwen2.5-1.5B-Instruct",size:"~5GB",temp:.5,tok:4096,hist:30,style:"Suy luận sâu từng bước, xem xét nhiều góc nhìn, đưa ví dụ cụ thể, kiểm tra lỗi trước khi kết luận và trình bày có cấu trúc."}
+};
+const IS_MOBILE=/iPad|iPhone|Android/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Mac/i.test(navigator.platform));
+let level=store.get(LV_KEY);if(!LEVELS[level])level=IS_MOBILE?"low":"normal";
+const LV=()=>LEVELS[level];
+const sysText=()=>SYSTEM+" "+LV().style;
+const histOf=chat=>{const a=chat.messages.slice(-LV().hist);while(a.length&&a[0].role!=="user")a.shift();return a};
+function renderLevels(){
+  const box=$("levels");box.innerHTML='<span class="lvl-title">⚙️ Sức mạnh AI</span>';
+  Object.keys(LEVELS).forEach(k=>{
+    const v=LEVELS[k],b=document.createElement("button");b.type="button";b.className="lvl"+(k===level?" on":"");
+    b.title=v.name+" ("+v.en+") | mô hình "+v.size;
+    b.innerHTML="<b>"+v.icon+" "+v.name+"</b><small>"+v.en+"</small>";
+    b.onclick=()=>setLevel(k);box.appendChild(b);
+  });
+}
+async function setLevel(k){
+  level=k;store.set(LV_KEY,k);store.set(WL_MODEL,LV().wl);renderLevels();
+  $("wlModel").value=LV().wl;updateStatus();
+  const note=$("lvlNote");
+  if(ollamaReady()){note.textContent=ollamaNote();return}
+  if(aiReady()&&curKey()!==wantKey()){
+    note.textContent="Đang đổi sang mô hình "+LV().en+"…";
+    await unloadAI();await loadBigAI();
+  }else if(!aiReady()&&store.get(WL_ON)){await loadBigAI()}
+  else note.textContent=aiReady()?"✅ "+LV().icon+" "+LV().name+" ("+LV().en+") đang chạy"+(aiMode==="tj"?" · chế độ CPU":""):"Đã chọn "+LV().name+" ("+LV().en+"). LLM sẽ tự khởi động ở nền.";
+}
+
+/* ---------- LLM local: WebLLM (GPU) / Transformers.js (CPU) ---------- */
+const AUTO_S="techai_auto_ai";
+const WL_URL="https://cdn.jsdelivr.net/npm/@mlc-ai/web-llm@0.2.79/+esm";
+const TJS_URL="https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1";
+let engine=null,engineModel="",tjs=null,tjsModel="",loadingBig=false;
+let aiMode=store.get("techai_ai_mode")||(navigator.gpu?"wl":"tj"),aiErr="";
+const aiReady=()=>!!(engine||tjs);
+const curKey=()=>engine?"wl:"+engineModel:tjs?"tj:"+tjsModel:"";
+const wantKey=()=>aiMode==="tj"?"tj:"+LV().tj:"wl:"+LV().wl;
+function aiProgress(pc,msg){
+  const bar=$("wlBar");if(bar)bar.style.width=pc+"%";
+  const wt=$("wlText");if(wt)wt.textContent=msg;
+  const note=$("lvlNote");if(note)note.textContent="⏳ "+msg;
+}
+async function unloadAI(){
+  try{if(engine)await engine.unload()}catch(e){}
+  try{if(tjs&&tjs.gen.dispose)await tjs.gen.dispose()}catch(e){}
+  engine=null;engineModel="";tjs=null;tjsModel="";updateStatus();
+}
+async function loadWL(){
+  const wl=await import(WL_URL),model=LV().wl;
+  engine=await wl.CreateMLCEngine(model,{initProgressCallback:p=>{const pc=Math.round((p.progress||0)*100);aiProgress(pc,"Khởi động LLM "+LV().en+" · "+pc+"%")}});
+  engineModel=model;aiMode="wl";
+}
+async function loadTJ(){
+  const T=await import(TJS_URL),id=LV().tj;
+  const gen=await T.pipeline("text-generation",id,{dtype:"q4",device:"wasm",progress_callback:p=>{
+    if(p.status==="progress"&&p.total){const pc=Math.round(p.progress||0);aiProgress(pc,"Đồng bộ LLM · "+pc+"%")}
+    else if(p.status==="ready")aiProgress(100,"Khởi động LLM…")}});
+  tjs={T:T,gen:gen};tjsModel=id;aiMode="tj";
+}
+async function loadBigAI(){
+  if(aiReady()||loadingBig)return;
+  loadingBig=true;aiErr="";updateStatus();$("wlText").style.color="#4ade80";aiProgress(0,"Khởi động TechAI…");
+  const errs=[],order=(aiMode==="tj"||!navigator.gpu)?["tj"]:["wl","tj"];
+  for(const m of order){
+    try{if(m==="wl")await loadWL();else await loadTJ();break}
+    catch(e){engine=null;tjs=null;errs.push((m==="wl"?"GPU: ":"CPU: ")+String((e&&e.message)||e))}
+  }
+  if(aiReady()){
+    store.set(WL_ON,"1");store.set("techai_ai_mode",aiMode);$("wlBar").style.width="100%";
+    const ok="✅ "+LV().icon+" "+LV().name+" ("+LV().en+") · LLM sẵn sàng"+(aiMode==="tj"?" · CPU":" · GPU");
+    $("wlText").textContent=ok;$("lvlNote").textContent=ok;toast("🧠 Mô hình LLM đã sẵn sàng");
+  }else{
+    const m=errs.join(" | ");
+    aiErr=m.replace(/\s+/g," ").slice(0,150);
+    $("lvlNote").textContent="⚠️ Chưa nạp được LLM ("+aiErr+"). Đang dùng chế độ nhanh — vẫn trò chuyện được.";
+    $("wlText").style.color="#f87171";
+    $("wlText").textContent="Không nạp được: "+m+(/fetch|network|load/i.test(m)?" → Không tải được từ cdn.jsdelivr.net hoặc huggingface.co. Hay gặp: trang mở dạng file:// (hãy mở qua https), adblock/VPN/tường lửa chặn, hoặc mạng yếu.":"");
+    toast("⚠️ Chưa nạp được LLM — đang dùng chế độ nhanh");
+  }
+  loadingBig=false;updateStatus();
+}
+async function callBig(chat,onText){
+  const msgs=[{role:"system",content:sysText()},...histOf(chat).map(m=>({role:m.role,content:m.content}))];
+  const stream=await engine.chat.completions.create({messages:msgs,temperature:LV().temp,max_tokens:LV().tok,stream:true});
+  let out="";
+  for await(const ch of stream){out+=(ch.choices[0]&&ch.choices[0].delta&&ch.choices[0].delta.content)||"";onText(out)}
+  if(!out.trim())throw new Error("Không có nội dung");return out;
+}
+async function callTjs(chat,onText){
+  const msgs=[{role:"system",content:sysText()},...histOf(chat).map(m=>({role:m.role,content:m.content}))];
+  let out="";
+  const streamer=new tjs.T.TextStreamer(tjs.gen.tokenizer,{skip_prompt:true,skip_special_tokens:true,callback_function:s=>{out+=s;onText(out)}});
+  const res=await tjs.gen(msgs,{max_new_tokens:Math.min(LV().tok,768),do_sample:true,temperature:LV().temp,top_p:.9,repetition_penalty:1.1,streamer:streamer});
+  if(!out.trim()){try{const g=res[0].generated_text;out=typeof g==="string"?g:g[g.length-1].content}catch(e){}}
+  if(!out.trim())throw new Error("Không có nội dung");return out.trim();
+}
+async function runDiag(){
+  const out=$("wlText"),lines=[];out.style.color="#a78bfa";
+  const add=s=>{lines.push(s);out.textContent=lines.join("\n")};
+  add("🔍 Đang kiểm tra…");lines.length=0;
+  add("• Trang đang mở: "+location.protocol+"//"+(location.host||"(file trên máy)")+(location.protocol==="file:"?"  ❌ nên mở qua https hoặc localhost":"  ✅"));
+  add("• WebGPU: "+(navigator.gpu?"✅ có (dùng GPU)":"⚠️ không có (sẽ dùng CPU, chậm hơn)"));
+  add("• Bộ nhớ đệm trình duyệt: "+(window.caches?"✅":"❌ không có (mô hình không lưu lại được)"));
+  const tests=[["cdn.jsdelivr.net (thư viện)","https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1/package.json"],
+    ["huggingface.co (mô hình CPU)","https://huggingface.co/onnx-community/Qwen2.5-0.5B-Instruct/resolve/main/config.json"],
+    ["raw.githubusercontent.com (mô hình GPU)","https://raw.githubusercontent.com/mlc-ai/binary-mlc-llm-libs/main/README.md"]];
+  const bad=[];
+  for(const [n,u] of tests){
+    const t0=Date.now();
+    try{const r=await fetch(u,{cache:"no-store"});add("• "+n+": ✅ kết nối được ("+(Date.now()-t0)+"ms)"+(r.status===404&&/huggingface/.test(u)?" ⚠️ nhưng không thấy mô hình (mã 404)":""))}
+    catch(e){bad.push(n.split(" ")[0]);add("• "+n+": ❌ không kết nối được")}
+  }
+  add(bad.length?"\n👉 Mạng đang không vào được: "+bad.join(", ")+". Thử đổi Wi-Fi/4G, tắt VPN hoặc adblock, hoặc đổi DNS.":"\n👉 Mạng ổn. Nếu vẫn lỗi, hãy chụp màn hình khung này gửi cho mình.");
+  out.style.color=bad.length?"#f87171":"#4ade80";
+}
+const callAI=(chat,onText)=>engine?callBig(chat,onText):callTjs(chat,onText);
+/* Tự nạp LLM ở nền khi mở trang */
+function autoStartAI(){
+  if(ollamaReady()||aiReady()||loadingBig||store.get(AUTO_S)==="0")return;
+  const cached=store.get(WL_ON)==="1",cn=navigator.connection;
+  if(!cached&&cn&&(cn.saveData||cn.type==="cellular"||/(^|-)2g$/.test(cn.effectiveType||""))){
+    /* tiết kiệm dữ liệu: trì hoãn nạp LLM */ return}
+  setTimeout(()=>{if(!aiReady()&&!loadingBig&&store.get(AUTO_S)!=="0")loadBigAI()},cached?0:800);
+}
+
+/* ---------- Ollama: AI trên máy tính của bạn (tự dò) ---------- */
+const OLL_URL_S="techai_ollama_url",OLL_MODEL_S="techai_ollama_model",OLL_SEEN_S="techai_ollama_seen";
+const OLL_BY_LEVEL={low:"qwen2.5:0.5b",normal:"qwen2.5:1.5b",strong:"qwen2.5:3b",super:"qwen2.5:7b",max:"qwen2.5:14b"};
+const OLL_SKIP=/embed|bge-|minilm|rerank|nomic/i;
+let ollama={ok:false,url:"",models:[],checked:0};
+let appCfg=null; /* chỉ có trong bản APP (có app.py làm cầu nối Ollama) */
+async function loadAppConfig(){
+  if(!window.TECHAI_APP||!/^https?:$/.test(location.protocol))return;
+  try{const r=await fetch("app-config.json",{cache:"no-store"});if(!r.ok)return;const c=await r.json();if(c&&c.ollamaProxy)appCfg=c}catch(e){}
+}
+const ollamaReady=()=>ollama.ok&&ollama.models.length>0;
+const ollSavedUrl=()=>(store.get(OLL_URL_S)||"").trim().replace(/\/+$/,"");
+const ollChatModels=()=>ollama.models.filter(m=>!OLL_SKIP.test(m));
+const ollHas=n=>ollChatModels().find(m=>m===n||m.indexOf(n)===0);
+/* Chỉ tự dò khi trang mở từ máy bạn (localhost, file, IP mạng nhà) hoặc bạn đã từng kết nối. Trang web công khai không tự dò để tránh hộp thoại xin quyền mạng nội bộ. */
+function ollamaMayProbe(){
+  if(appCfg||ollSavedUrl()||store.get(OLL_SEEN_S)==="1"||location.protocol==="file:")return true;
+  return /^(localhost|127\.0\.0\.1|\[::1\]|10\.\d+\.\d+\.\d+|192\.168\.\d+\.\d+|172\.(1[6-9]|2\d|3[01])\.\d+\.\d+)$/.test(location.hostname);
+}
+function ollamaCandidates(){
+  const c=[];if(appCfg)c.push(location.origin+appCfg.ollamaProxy);if(ollSavedUrl())c.push(ollSavedUrl());
+  if(appCfg)return c.filter((x,i)=>c.indexOf(x)===i);
+  c.push("http://localhost:11434","http://127.0.0.1:11434");
+  if(location.protocol==="http:"&&location.hostname&&!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname))c.push("http://"+location.hostname+":11434");
+  return c.filter((x,i)=>c.indexOf(x)===i);
+}
+async function pingOllama(url){
+  const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),2500);
+  try{const r=await fetch(url+"/api/tags",{signal:ctl.signal});if(!r.ok)return null;const d=await r.json();return(d.models||[]).map(m=>m.name).filter(Boolean)}
+  catch(e){return null}finally{clearTimeout(to)}
+}
+function ollamaModelName(){
+  const pref=(store.get(OLL_MODEL_S)||"").trim();
+  if(pref&&pref.toLowerCase()!=="auto")return pref;
+  const am=appCfg&&appCfg.model?ollHas(appCfg.model):null;
+  return am||ollHas(OLL_BY_LEVEL[level])||ollChatModels()[0]||OLL_BY_LEVEL[level];
+}
+function ollamaNote(){
+  const pref=(store.get(OLL_MODEL_S)||"").trim(),custom=pref&&pref.toLowerCase()!=="auto";
+  return "🖥️ Ollama đang chạy · mô hình: "+ollamaModelName()+(custom||(appCfg&&appCfg.model&&ollHas(appCfg.model))||ollHas(OLL_BY_LEVEL[level])?"":" (mô hình riêng của mức này chưa có nên đang dùng mô hình có sẵn; muốn đúng mức, chạy: ollama pull "+OLL_BY_LEVEL[level]+")");
+}
+function fillOllModels(){
+  const dl=$("ollModels");if(!dl)return;dl.innerHTML="";
+  ollChatModels().forEach(m=>{const o=document.createElement("option");o.value=m;dl.appendChild(o)});
+}
+async function detectOllama(){
+  ollama.checked=Date.now();
+  for(const u of ollamaCandidates()){
+    const models=await pingOllama(u);
+    if(models){
+      ollama={ok:true,url:u,models:models,checked:Date.now()};
+      store.set(OLL_SEEN_S,"1");fillOllModels();updateStatus();
+      if(ollamaReady())$("lvlNote").textContent=ollamaNote();
+      return true;
+    }
+  }
+  ollama.ok=false;ollama.models=[];updateStatus();return false;
+}
+async function callOllama(chat,onText){
+  const model=ollamaModelName();
+  const msgs=[{role:"system",content:sysText()},...histOf(chat).map(m=>({role:m.role,content:m.content}))];
+  let res;
+  try{res=await fetch(ollama.url+"/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({model:model,stream:true,messages:msgs,options:{temperature:LV().temp,num_predict:LV().tok}})})}
+  catch(e){throw new Error("không kết nối được Ollama (đã tắt chưa?)")}
+  if(!res.ok){let m="";try{m=(await res.json()).error||""}catch(e){}throw new Error("Ollama báo lỗi "+res.status+(m?": "+m:"")+(res.status===404?" · hãy chạy: ollama pull "+model:""))}
+  const rd=res.body.getReader(),dec=new TextDecoder();let out="",buf="";
+  for(;;){
+    const r=await rd.read();if(r.done)break;
+    buf+=dec.decode(r.value,{stream:true});const lines=buf.split("\n");buf=lines.pop();
+    for(const l of lines){
+      if(!l.trim())continue;let j;try{j=JSON.parse(l)}catch(e){continue}
+      if(j.error)throw new Error(j.error);
+      out+=(j.message&&j.message.content)||"";onText(out);
+    }
+  }
+  if(!out.trim())throw new Error("Không có nội dung");return out.trim();
+}
+function saveOllFields(){
+  const u=$("ollUrl").value.trim().replace(/\/+$/,""),m=$("ollModel").value.trim();
+  u?store.set(OLL_URL_S,u):store.del(OLL_URL_S);m?store.set(OLL_MODEL_S,m):store.del(OLL_MODEL_S);
+}
+const OLL_HINT="Không kết nối được Ollama. Kiểm tra: (1) Ollama đang chạy (mở ứng dụng Ollama hoặc gõ ollama serve). (2) Nếu trang không mở từ localhost, đặt biến môi trường OLLAMA_ORIGINS=* rồi khởi động lại Ollama. (3) iPad hoặc máy khác: đặt OLLAMA_HOST=0.0.0.0, nhập http://IP-máy-tính:11434 ở trên và mở TechAI bằng địa chỉ http:// (trang https không gọi được địa chỉ http của máy khác).";
+async function testOllama(){
+  saveOllFields();const st=$("ollStatus");st.style.color="#4ade80";st.textContent="Đang kết nối…";
+  const reached=await detectOllama();
+  if(ollamaReady()){st.textContent="✅ Đã kết nối "+ollama.url+" · mô hình: "+ollChatModels().join(", ");toast("🖥️ Đã kết nối Ollama")}
+  else if(reached){st.style.color="#fbbf24";st.textContent="Ollama đang chạy nhưng chưa có mô hình. Mở terminal và gõ: ollama pull "+OLL_BY_LEVEL[level]}
+  else{st.style.color="#f87171";st.textContent=OLL_HINT}
+}
+
+
+/* ---------- TechAI API (key dạng ta-techai-...) ---------- */
+const getTechaiKey=()=>(store.get(TECHAI_KEY_S)||"").trim();
+async function callTechAI(chat){
+  const key=getTechaiKey();
+  if(!key||!key.startsWith("ta-techai-"))throw new Error("Key TechAI không hợp lệ (cần bắt đầu bằng ta-techai-)");
+  // Endpoint có thể đổi trong tương lai; hiện hỗ trợ proxy tự host hoặc demo
+  const endpoint=store.get("techai_api_url")||"https://api.techai.local/v1/chat";
+  const msgs=histOf(chat).map(m=>({role:m.role,content:m.content}));
+  const res=await fetch(endpoint,{
+    method:"POST",
+    headers:{"Content-Type":"application/json","Authorization":"Bearer "+key,"X-TechAI-Key":key},
+    body:JSON.stringify({model:"techai-large",messages:[{role:"system",content:sysText()},...msgs],temperature:LV().temp,max_tokens:LV().tok})
+  });
+  const d=await res.json().catch(()=>({}));
+  if(!res.ok)throw new Error((d.error&&(d.error.message||d.error))||("HTTP "+res.status));
+  const t=(d.choices&&d.choices[0]&&d.choices[0].message&&d.choices[0].message.content)||d.content||d.text||"";
+  if(!String(t).trim())throw new Error("Không có nội dung từ TechAI API");
+  return String(t).trim();
+}
+
+/* ---------- Gemini (tuỳ chọn, cần key riêng) ---------- */
+const getKey=()=>store.get(KEY_S)||"";
+async function callGemini(chat){
+  const res=await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent",{
+    method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":getKey()},
+    body:JSON.stringify({systemInstruction:{parts:[{text:sysText()}]},
+      contents:histOf(chat).map(m=>({role:m.role==="assistant"?"model":"user",parts:[{text:m.content}]})),
+      generationConfig:{temperature:LV().temp,maxOutputTokens:Math.max(LV().tok,1024)}})});
+  const d=await res.json().catch(()=>({}));
+  if(!res.ok)throw new Error((d.error&&d.error.message)||"HTTP "+res.status);
+  const out=(((d.candidates||[])[0]||{}).content||{}).parts;
+  const t=out?out.map(p=>p.text||"").join("").trim():"";
+  if(!t)throw new Error("Không có nội dung");return t;
+}
+function syncAICard(){
+  /* AI card đã bỏ – chỉ cập nhật status */
+  const note=$("lvlNote");
+  if(loadingBig && note && !note.textContent.includes("Đang")) note.textContent="⏳ Đang nạp AI lớn ở nền…";
+}
+function updateStatus(){
+  const techaiK=(store.get(TECHAI_KEY_S)||"").trim();
+  let core;
+  if(ollamaReady()) core="Ollama · "+ollamaModelName();
+  else if(aiReady()) core=engine?"TechAI · GPU":"TechAI · CPU";
+  else if(loadingBig) core="Đang khởi động LLM…";
+  else if(techaiK) core="TechAI API";
+  else if(getKey()) core="Gemini";
+  else core="TechAI";
+  $("statusText").textContent=core+" · "+LV().icon+" "+LV().en;
+  syncAICard();
+}
+
+/* ---------- Giọng nói: AI nghe và nói chuyện (Web Speech API, miễn phí) ---------- */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+let voiceOn=store.get(VOICE_S)==="1",convo=false,listening=false,speaking=false,speakId=0,rec=null,voices=[],listenCancel=false;
+const loadVoices=()=>{try{voices=speechSynthesis.getVoices()}catch(e){}};
+const viVoice=()=>voices.find(v=>/^vi/i.test(v.lang))||null;
+function plain(t){
+  return t.replace(/https?:\/\/\S+/g," đường dẫn ").replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}]/gu,"").replace(/[*_`#>|~]/g,"").replace(/\s+/g," ").trim();
+}
+function syncVoiceUI(){
+  const vOn=voiceOn||convo;$("voiceBtn").textContent=vOn?"🔊":"🔇";$("voiceBtn").classList.toggle("on",vOn);
+  $("convoBtn").classList.toggle("on",convo);micBtn.classList.toggle("rec",listening);
+  $("listenBar").classList.toggle("show",listening);if(!listening)$("listenText").textContent="Đang nghe… hãy nói";
+  $("voiceBtn").classList.toggle("speaking",speaking);
+}
+function stopSpeak(){speakId++;speaking=false;try{speechSynthesis.cancel()}catch(e){}syncVoiceUI()}
+function getVoicePref(){return store.get(VOICE_PREF_S)||"auto"}
+function pickVoice(){
+  const pref=getVoicePref();
+  if(!voices.length)try{voices=speechSynthesis.getVoices()}catch(e){}
+  if(pref==="en"){
+    return voices.find(v=>/^en/i.test(v.lang))||voices[0]||null;
+  }
+  // vi or auto
+  return voices.find(v=>/^vi/i.test(v.lang))||voices.find(v=>/vietnam/i.test(v.name))||voices[0]||null;
+}
+function speak(text,done){
+  if(!window.speechSynthesis||!window.SpeechSynthesisUtterance){toast("Trình duyệt này chưa hỗ trợ đọc thành tiếng.");done&&done();return}
+  stopSpeak();
+  const chunks=(plain(text).match(/[^.!?…\n]{1,180}[.!?…]?/g)||[]).map(s=>s.trim()).filter(Boolean);
+  if(!chunks.length){done&&done();return}
+  const id=++speakId;let i=0;speaking=true;syncVoiceUI();
+  const pref=getVoicePref();
+  const rate=pref==="slow"?0.85:pref==="fast"?1.25:1;
+  const finish=()=>{if(id!==speakId)return;speaking=false;syncVoiceUI();done&&done()};
+  const next=()=>{
+    if(id!==speakId)return;if(i>=chunks.length)return finish();
+    const u=new SpeechSynthesisUtterance(chunks[i++]);
+    u.lang=pref==="en"?"en-US":"vi-VN";
+    const v=pickVoice();if(v)u.voice=v;
+    u.rate=rate;
+    u.onend=next;u.onerror=finish;speechSynthesis.speak(u);
+  };
+  next();
+}
+const SR_ERR={"not-allowed":"Chưa cấp quyền micro cho trang này.","service-not-allowed":"Thiết bị chưa bật nhận giọng nói (iPad: bật Đọc chính tả trong Cài đặt > Cài đặt chung > Bàn phím).","audio-capture":"Không tìm thấy micro.","network":"Mạng lỗi nên không nhận giọng nói được.","no-speech":"Mình chưa nghe thấy gì, bạn thử nói lại nhé."};
+function startListen(){
+  if(!SR){toast("Trình duyệt này chưa hỗ trợ nhận giọng nói. Hãy dùng Chrome, Edge hoặc Safari mới.");convo=false;syncVoiceUI();return}
+  if(listening||isSending)return;
+  stopSpeak();
+  let finalText="",lastText="",fatal=false;
+  try{rec=new SR()}catch(e){toast("Không bật được micro.");return}
+  rec.lang="vi-VN";rec.interimResults=true;rec.continuous=false;
+  rec.onstart=()=>{listening=true;syncVoiceUI()};
+  rec.onresult=e=>{
+    let t="";for(let i=e.resultIndex;i<e.results.length;i++){t+=e.results[i][0].transcript;if(e.results[i].isFinal)finalText+=e.results[i][0].transcript}
+    lastText=finalText||t;promptInput.value=lastText;resize();$("listenText").textContent=lastText||"Đang nghe… hãy nói";
+  };
+  rec.onerror=e=>{
+    if(e.error==="not-allowed"&&store.get(MIC_OK)==="1")toast("🎤 Chưa nhận được giọng. Bấm 🎤 thử lại và chọn Cho phép nếu trình duyệt hỏi quyền nhận giọng nói.");
+    else if(SR_ERR[e.error])toast("🎤 "+SR_ERR[e.error]);
+    if(e.error==="not-allowed"||e.error==="service-not-allowed"||e.error==="audio-capture"){fatal=true;convo=false}
+  };
+  rec.onend=()=>{
+    listening=false;syncVoiceUI();
+    if(listenCancel){listenCancel=false;promptInput.value="";resize();return}
+    const t=(finalText||lastText).trim();
+    if(t)sendMessage(t);
+    else if(convo&&!fatal)setTimeout(startListen,500);
+  };
+  try{rec.start()}catch(e){listening=false;syncVoiceUI()}
+}
+function stopListen(){try{rec&&rec.abort()}catch(e){}listening=false;syncVoiceUI()}
+function toggleConvo(){
+  if(convo){convo=false;stopListen();stopSpeak();syncVoiceUI();toast("Đã tắt chế độ nói chuyện");return}
+  if(!SR){toast("Trình duyệt này chưa hỗ trợ nhận giọng nói. Hãy dùng Chrome, Edge hoặc Safari mới.");return}
+  convo=true;syncVoiceUI();toast("🎙️ Chế độ nói chuyện: bật micro và loa. Bấm 🎙️ lần nữa để tắt.");startListen();
+}
+
+/* ---------- Mở micro (xin quyền, có hộp hướng dẫn) ---------- */
+const MIC_OK="techai_mic_ok";
+const MIC_INTRO="TechAI cần dùng micro để nghe bạn nói. Trình duyệt có thể gửi âm thanh tới dịch vụ nhận giọng nói của hãng (Google, Apple hoặc Microsoft) để chuyển thành chữ. TechAI không lưu âm thanh. Bấm \"Mở micro\" rồi chọn Cho phép. Bấm 🎤 chỉ để bạn nói; AI chỉ đọc to khi bạn bật 🔊 hoặc 🎙️.";
+const MIC_DENIED="Micro đang bị chặn cho trang này. Cách mở: trên iPad/iPhone chạm aA ở thanh địa chỉ Safari > Cài đặt trang web > Micro > Cho phép (hoặc Cài đặt > Safari > Micro). Trên máy tính, bấm biểu tượng ổ khóa cạnh địa chỉ > Micro > Cho phép, rồi tải lại trang.";
+let micPerm="unknown";
+try{navigator.permissions.query({name:"microphone"}).then(r=>{micPerm=r.state;r.onchange=()=>{micPerm=r.state}}).catch(()=>{})}catch(e){}
+function setMicModal(text,state){
+  $("micHelp").textContent=text;
+  $("micState").textContent=state==="granted"?"✅ Micro: đã cho phép":state==="denied"?"⛔ Micro: đang bị chặn":"🔒 Micro: chưa cho phép";
+  $("micOrb").classList.toggle("denied",state==="denied");
+  $("micOpen").style.display=state==="denied"?"none":"";
+}
+function openMicModal(){setMicModal(micPerm==="denied"?MIC_DENIED:MIC_INTRO,micPerm);$("micModal").classList.add("show")}
+const closeMic=()=>$("micModal").classList.remove("show");
+async function requestMic(){
+  if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia))return"unsupported";
+  try{const s=await navigator.mediaDevices.getUserMedia({audio:true});s.getTracks().forEach(x=>x.stop());store.set(MIC_OK,"1");return"granted"}
+  catch(e){const n=String((e&&e.name)||"");return/NotAllowed|Security/i.test(n)?"denied":/NotFound|Overconstrained/i.test(n)?"nomic":"error"}
+}
+function onMicClick(){
+  if(listening){try{rec.stop()}catch(e){}return}
+  if(!SR){toast("Trình duyệt này chưa hỗ trợ nhận giọng nói. Hãy dùng Chrome, Edge hoặc Safari mới.");return}
+  if(micPerm==="granted"||(micPerm!=="denied"&&store.get(MIC_OK)==="1")){startListen();return}
+  openMicModal();
+}
+$("micOpen").onclick=async()=>{
+  const b=$("micOpen");b.disabled=true;$("micHelp").textContent="Đang xin quyền… hãy chọn Cho phép trên hộp thoại của trình duyệt.";
+  const r=await requestMic();b.disabled=false;
+  if(r==="denied"){micPerm="denied";setMicModal(MIC_DENIED,"denied");return}
+  if(r==="nomic"){setMicModal("Không tìm thấy micro trên thiết bị này. Hãy kiểm tra micro rồi thử lại.","prompt");return}
+  closeMic();toast(r==="granted"?"🎤 Đã mở micro! Hãy nói…":"🎤 Hãy nói…");startListen();
+};
+$("micClose").onclick=closeMic;$("micLater").onclick=closeMic;
+$("micModal").addEventListener("click",e=>{if(e.target===$("micModal"))closeMic()});
+$("listenStop").onclick=()=>{try{rec.stop()}catch(e){}};
+$("listenCancel").onclick=()=>{listenCancel=true;try{rec.abort()}catch(e){}};
+
+/* ---------- Gửi tin ---------- */
+function showTyping(){
+  const row=document.createElement("div");row.className="message bot";row.id="typingIndicator";
+  row.innerHTML='<div class="avatar"></div><div class="message-content"><div class="typing"><span></span><span></span><span></span></div></div>';
+  messagesEl.appendChild(row);scrollBottom();
+}
+const removeTyping=()=>{const t=$("typingIndicator");if(t)t.remove()};
+function setSending(v){isSending=v;sendBtn.disabled=v;sendBtn.textContent=v?"…":"➤"}
+async function typeOut(bubble,text){
+  bubble.classList.add("caret");
+  const step=Math.max(2,Math.ceil(text.length/220));
+  for(let i=0;i<text.length;i+=step){bubble.innerHTML=formatBot(text.slice(0,i+step));scrollBottom();await sleep(14)}
+  bubble.innerHTML=formatBot(text);bubble.classList.remove("caret");scrollBottom();
+}
+async function sendMessage(forced){
+  const text=(typeof forced==="string"?forced:promptInput.value).trim();
+  if(!text||isSending)return;
+  stopSpeak();
+  if(!getCurrentChat())createChat();
+  const chat=getCurrentChat();
+  promptInput.value="";resize();welcome.style.display="none";
+  chat.messages.push({role:"user",content:text});updateTitle(chat);saveChats();renderHistory();syncPlaceholder();
+  addMessage("user",text);scrollBottom();
+  setSending(true);showTyping();
+  const here=()=>currentChatId===chat.id&&chats.indexOf(chat)>=0;
+  let answer,streamed=false,bubble;
+  try{
+    if(!ollamaReady()&&!aiReady()&&ollamaMayProbe()&&Date.now()-ollama.checked>30000)await detectOllama();
+    if(ollamaReady()||aiReady()){
+      const useOll=ollamaReady();
+      try{
+        removeTyping();bubble=addMessage("assistant","");bubble.classList.add("caret");streamed=true;
+        answer=await (useOll?callOllama:callAI)(chat,t=>{bubble.innerHTML=formatBot(t);scrollBottom()});
+      }catch(e){if(useOll){ollama.ok=false;ollama.checked=Date.now();updateStatus()}streamed=false;const r=bubble.closest(".message");if(r)r.remove();showTyping();answer=localBot(text)+"\n\n> ⚠️ "+(useOll?"Ollama":"AI lớn")+" gặp lỗi ("+e.message+"), đã chuyển sang chế độ nhanh."}
+    }else if(getTechaiKey()){
+      try{answer=await callTechAI(chat)}catch(e){answer=localBot(text)+"\n\n> ⚠️ TechAI API lỗi ("+e.message+"), đã chuyển sang chế độ nhanh. Khuyến nghị: cài Ollama hoặc đợi LLM nạp xong."}
+    }else if(getKey()){
+      try{answer=await callGemini(chat)}catch(e){answer=localBot(text)+"\n\n> ⚠️ Gemini lỗi ("+e.message+"), đã chuyển sang chế độ nhanh."}
+    }else{
+      // Chưa có LLM thật → cố gắng nạp, không giả làm AI
+      if(!loadingBig&&store.get(AUTO_S)!=="0"){loadBigAI().catch(()=>{})}
+      await sleep(400);
+      if(aiReady()||ollamaReady()){
+        // vừa nạp xong, thử lại
+        const useOll=ollamaReady();
+        try{
+          removeTyping();bubble=addMessage("assistant","");bubble.classList.add("caret");streamed=true;
+          answer=await (useOll?callOllama:callAI)(chat,t=>{bubble.innerHTML=formatBot(t);scrollBottom()});
+        }catch(e){streamed=false;answer=localBot(text);}
+      }else{
+        answer=localBot(text);
+      }
+    }
+  }catch(e){answer="⚠️ **Lỗi:** "+e.message}
+  removeTyping();
+  chat.messages.push({role:"assistant",content:answer});saveChats();
+  if(here()){
+    if(!streamed)bubble=addMessage("assistant","");
+    if(streamed){bubble.classList.remove("caret");bubble.innerHTML=formatBot(answer);scrollBottom()}else await typeOut(bubble,answer);
+    if(voiceOn||convo)speak(bubbleText(bubble),()=>{if(convo)startListen()});
+    else if(convo)startListen();
+  }
+  setSending(false);
+}
+
+/* ---------- Giao diện ---------- */
+function resize(){promptInput.style.height="auto";promptInput.style.height=Math.min(promptInput.scrollHeight,180)+"px"}
+promptInput.addEventListener("input",resize);
+promptInput.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing){e.preventDefault();sendMessage()}});
+const prefixes={image:"Hãy giúp tôi làm một bức ảnh có đặc điểm là: ",video:"Hãy tạo giúp tôi một video có đặc điểm là: ",connect:"Kết nối với: "};
+document.querySelectorAll("[data-prompt]").forEach(b=>b.onclick=()=>{promptInput.value=prefixes[b.dataset.prompt];promptInput.focus();resize()});
+document.querySelectorAll(".chip").forEach(c=>c.onclick=()=>{if(c.dataset.act==="voice")toggleConvo();else sendMessage(c.dataset.q)});
+sendBtn.addEventListener("click",e=>{
+  const r=document.createElement("span"),b=sendBtn.getBoundingClientRect(),s=Math.max(b.width,b.height);
+  r.className="ripple";r.style.cssText="width:"+s+"px;height:"+s+"px;left:"+(e.clientX-b.left-s/2)+"px;top:"+(e.clientY-b.top-s/2)+"px";
+  sendBtn.appendChild(r);setTimeout(()=>r.remove(),600);sendMessage();
+});
+micBtn.onclick=onMicClick;
+$("voiceBtn").onclick=()=>{if(convo){convo=false;stopListen();stopSpeak();syncVoiceUI();toast("Đã tắt chế độ nói chuyện");return}voiceOn=!voiceOn;store.set(VOICE_S,voiceOn?"1":"0");if(!voiceOn)stopSpeak();syncVoiceUI();toast(voiceOn?"🔊 AI sẽ đọc to câu trả lời":"🔇 Đã tắt đọc to")};
+$("convoBtn").onclick=toggleConvo;
+$("delCurBtn").onclick=()=>{const c=getCurrentChat();if(c)removeChat(c.id)};
+$("clearAllBtn").onclick=clearAll;
+$("newChatBtn").onclick=()=>{createChat();promptInput.focus()};
+$("toggleSidebar").onclick=()=>sidebar.classList.toggle("closed");
+$("companyBtn").onclick=()=>window.open("https://sites.google.com/view/nguyezcodex-inc/inc","_blank","noopener,noreferrer");
+const modal=$("settingsModal");
+$("settingsBtn").onclick=()=>{
+  $("ollUrl").value=store.get(OLL_URL_S)||"";
+  $("ollModel").value=store.get(OLL_MODEL_S)||"";
+  $("ollStatus").style.color="#4ade80";
+  $("ollStatus").textContent=ollamaReady()?"✅ Đang dùng "+ollama.url+" · "+ollamaModelName():"";
+  fillOllModels();
+  $("autoAI").checked=store.get(AUTO_S)!=="0";
+  $("apiKeyInput").value=getKey();
+  const tk=$("techaiKeyInput");if(tk)tk.value=store.get(TECHAI_KEY_S)||"";
+  const vs=$("voiceSelect");if(vs)vs.value=store.get(VOICE_PREF_S)||"auto";
+  const pl=getPlugins();
+  const map={plCalc:"calc",plCode:"code",plJoke:"joke",plMem:"mem",plTime:"time"};
+  Object.keys(map).forEach(id=>{const el=$(id);if(el)el.checked=!!pl[map[id]]});
+  $("settingsStatus").textContent="";
+  modal.classList.add("show");
+};
+$("autoAI").onchange=()=>{const on=$("autoAI").checked;store.set(AUTO_S,on?"1":"0");if(on){store.del("techai_card_off");syncAICard();autoStartAI()}else toast("Đã tắt tự nạp AI. Bật lại trong ⚙️ Cài đặt khi cần.")};
+$("diagBtn").onclick=runDiag;
+
+const closeS=()=>modal.classList.remove("show");
+$("closeSettings").onclick=closeS;
+modal.addEventListener("click",e=>{if(e.target===modal)closeS()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeS();closeMic();if(confirmDone)confirmDone(false)}});
+$("loadBig").onclick=loadBigAI;
+$("ollTest").onclick=testOllama;
+
+$("wlModel").onchange=()=>{const k=Object.keys(LEVELS).find(x=>LEVELS[x].wl===$("wlModel").value);if(k)setLevel(k)};
+$("saveSettings").onclick=()=>{
+  const k=$("apiKeyInput").value.trim();k?store.set(KEY_S,k):store.del(KEY_S);
+  const tk=($("techaiKeyInput")&&$("techaiKeyInput").value||"").trim();
+  if(tk){
+    if(!tk.startsWith("ta-techai-")){ $("settingsStatus").textContent="⚠️ Key TechAI phải bắt đầu bằng ta-techai-"; return; }
+    store.set(TECHAI_KEY_S,tk);
+  } else store.del(TECHAI_KEY_S);
+  const vs=$("voiceSelect");if(vs)store.set(VOICE_PREF_S,vs.value||"auto");
+  const map={plCalc:"calc",plCode:"code",plJoke:"joke",plMem:"mem",plTime:"time"};
+  Object.keys(map).forEach(id=>{const el=$(id);if(el)setPlugin(map[id],el.checked)});
+  saveOllFields();
+  $("settingsStatus").textContent="Đã lưu cài đặt!";updateStatus();setTimeout(closeS,700);
+};
+$("themeBtn").onclick=()=>$("themeMenu").classList.toggle("show");
+function setTheme(t){
+  document.body.dataset.theme=t==="default"?"":t;
+  $("themeMenu").classList.remove("show");store.set(THEME_S,t);
+}
+
+/* ---------- Gợi ý chạy chữ trong ô nhập: chỉ chạy khi chưa nhắn; đã nhắn thì hiện "Nhắn tin cho TechAI" ---------- */
+const SUGGEST=["Giải bài tập toán…","Giải văn…","Viết code JavaScript về…","Viết về một bài thơ…","Tính 25*4+10","Kể chuyện cười…","Giải thích lập trình cho người mới…","Dịch một đoạn sang tiếng Anh…","Lên kế hoạch học trong 7 ngày…"];
+const CHAT_PH="Nhắn tin cho TechAI";
+function syncPlaceholder(){
+  const c=getCurrentChat();
+  if((c&&c.messages.length)||promptInput.value||document.hidden)promptInput.placeholder=CHAT_PH;
+}
+(function typewriterPlaceholder(){
+  if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches){promptInput.placeholder=CHAT_PH;return}
+  let i=0,n=0,dir=1;
+  const tick=()=>{
+    const c=getCurrentChat();
+    if((c&&c.messages.length)||promptInput.value||document.hidden){promptInput.placeholder=CHAT_PH;n=0;dir=1;setTimeout(tick,300);return}
+    const s=SUGGEST[i];
+    promptInput.placeholder=s.slice(0,n)+"|";
+    let delay=dir>0?55:28;
+    if(dir>0){if(n>=s.length){dir=-1;delay=1600}else n++}
+    else{if(n<=0){dir=1;i=(i+1)%SUGGEST.length;delay=350}else n--}
+    setTimeout(tick,delay);
+  };
+  tick();
+})();
+
+/* ---------- Bản APP (PWA): cài như ứng dụng ---------- */
+let deferredInstall=null;
+if(window.TECHAI_APP){
+  if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost"||location.hostname==="127.0.0.1"))navigator.serviceWorker.register("sw.js").catch(()=>{});
+  const isiOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Mac/i.test(navigator.platform));
+  const standalone=(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone;
+  const ib=$("installBtn");
+  window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredInstall=e;ib.style.display=""});
+  window.addEventListener("appinstalled",()=>{ib.style.display="none";toast("✅ Đã cài TechAI như một ứng dụng")});
+  if(isiOS&&!standalone)ib.style.display="";
+  ib.onclick=async()=>{
+    if(deferredInstall){deferredInstall.prompt();try{await deferredInstall.userChoice}catch(e){}deferredInstall=null;ib.style.display="none"}
+    else toast("📲 Bấm nút Chia sẻ của Safari, rồi chọn “Thêm vào Màn hình chính”.");
+  };
+}
+
+/* ---------- Khởi động ---------- */
+chats=jget(STORAGE_KEY,[]);if(!Array.isArray(chats))chats=[];
+if(chats.length)currentChatId=chats[0].id;else createChat();
+renderHistory();renderChat();renderLevels();
+$("wlModel").value=LV().wl;updateStatus();
+setTheme(store.get(THEME_S)||"default");
+if(window.speechSynthesis){loadVoices();speechSynthesis.onvoiceschanged=loadVoices}
+syncVoiceUI();
+(async()=>{
+  await loadAppConfig();
+  if(ollamaMayProbe()){await detectOllama();if(ollamaReady())toast("🖥️ Đã tự kết nối Ollama · "+ollamaModelName())}
+  if(store.get(AUTO_S)===null)store.set(AUTO_S,'1');
+  if(!ollamaReady())autoStartAI();
+})();
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&!ollamaReady()&&ollamaMayProbe()&&Date.now()-ollama.checked>15000)detectOllama()});
+if(innerWidth<=760)sidebar.classList.add("closed");
+
+</script>
+</body>
+</html>
