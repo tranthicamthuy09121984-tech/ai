@@ -16,12 +16,12 @@ plugins:
     config: ./.plugin/openai/index.yml
     env: ./.plugin/openai/.env
 
-  - id: meta-ai
+  - id: meta_ai
     name: Meta AI
     type: llm
     enabled: true
-    config: ./.plugin/meta-ai/index.yml
-    env: ./.plugin/meta-ai/.env
+    config: ./.plugin/meta_ai/index.yml
+    env: ./.plugin/meta_ai/.env
 
   - id: canva
     name: Canva
