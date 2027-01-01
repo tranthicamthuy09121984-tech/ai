@@ -1,0 +1,31 @@
+version: 1
+plugins_dir: ./.plugin
+
+plugins:
+  - id: anthropic
+    name: Anthropic
+    type: llm
+    enabled: true
+    config: ./.plugin/anthropic/index.yml
+    env: ./.plugin/anthropic/.env
+
+  - id: openai
+    name: OpenAI
+    type: llm
+    enabled: true
+    config: ./.plugin/openai/index.yml
+    env: ./.plugin/openai/.env
+
+  - id: meta-ai
+    name: Meta AI
+    type: llm
+    enabled: true
+    config: ./.plugin/meta-ai/index.yml
+    env: ./.plugin/meta-ai/.env
+
+  - id: canva
+    name: Canva
+    type: design
+    enabled: true
+    config: ./.plugin/canva/index.yml
+    env: ./.plugin/canva/.env
