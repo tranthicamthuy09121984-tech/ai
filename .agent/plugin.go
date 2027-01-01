@@ -11,11 +11,11 @@ import (
 type Plugin struct {
 	Dir    string
 	Name   string
-	Config map[string]string // Dữ liệu đọc từ index.yml
+	Config map[string]string // Dữ liệu đọc từ index.yml hoặc plugin.yml
 	Env    map[string]string // Các biến bí mật đọc từ .env
 }
 
-// parseKVFile đọc file dạng key=value (.env) hoặc key: value (index.yml đơn giản)
+// parseKVFile đọc file dạng key=value (.env) hoặc key: value (YAML phẳng đơn giản)
 func parseKVFile(path string, sep string) (map[string]string, error) {
 	f, err := os.Open(path)
 	if err != nil {
@@ -44,7 +44,7 @@ func parseKVFile(path string, sep string) (map[string]string, error) {
 	return res, scanner.Err()
 }
 
-// LoadPlugins quét thư mục root (vd: "./.plugin") và nạp index.yml + .env của từng plugin
+// LoadPlugins quét thư mục root (vd: "./.plugin") và nạp config + .env của từng plugin
 func LoadPlugins(root string) ([]Plugin, error) {
 	entries, err := os.ReadDir(root)
 	if err != nil {
@@ -67,8 +67,11 @@ func LoadPlugins(root string) ([]Plugin, error) {
 			Env:    make(map[string]string),
 		}
 
-		// Đọc index.yml (nếu có)
+		// Ưu tiên index.yml, nếu không có thì thử plugin.yml
 		ymlPath := filepath.Join(dir, "index.yml")
+		if _, err := os.Stat(ymlPath); os.IsNotExist(err) {
+			ymlPath = filepath.Join(dir, "plugin.yml")
+		}
 		if cfg, err := parseKVFile(ymlPath, ":"); err == nil {
 			p.Config = cfg
 			if name, ok := cfg["name"]; ok && name != "" {
